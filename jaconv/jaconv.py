@@ -140,19 +140,32 @@ def h2z(text, ignore='', kana=True, ascii=False, digit=False):
     def _conv_dakuten(text):
         """Convert Hankaku Dakuten Kana to Zenkaku Dakuten Kana
         """
-        text = text.replace("ｶﾞ", "ガ").replace("ｷﾞ", "ギ")
-        text = text.replace("ｸﾞ", "グ").replace("ｹﾞ", "ゲ")
-        text = text.replace("ｺﾞ", "ゴ").replace("ｻﾞ", "ザ")
-        text = text.replace("ｼﾞ", "ジ").replace("ｽﾞ", "ズ")
-        text = text.replace("ｾﾞ", "ゼ").replace("ｿﾞ", "ゾ")
-        text = text.replace("ﾀﾞ", "ダ").replace("ﾁﾞ", "ヂ")
-        text = text.replace("ﾂﾞ", "ヅ").replace("ﾃﾞ", "デ")
-        text = text.replace("ﾄﾞ", "ド").replace("ﾊﾞ", "バ")
-        text = text.replace("ﾋﾞ", "ビ").replace("ﾌﾞ", "ブ")
-        text = text.replace("ﾍﾞ", "ベ").replace("ﾎﾞ", "ボ")
-        text = text.replace("ﾊﾟ", "パ").replace("ﾋﾟ", "ピ")
-        text = text.replace("ﾌﾟ", "プ").replace("ﾍﾟ", "ペ")
-        return text.replace("ﾎﾟ", "ポ").replace("ｳﾞ", "ヴ")
+        # Normalize the text to ensure dakuten marks are properly composed
+        text = unicodedata.normalize('NFC', text)
+    
+        # Define mapping for half-width katakana + dakuten to full-width katakana
+        dakuten_map = {
+            'ｶ゛': 'ガ', 'ｷ゛': 'ギ', 'ｸ゛': 'グ', 'ｹ゛': 'ゲ', 'ｺ゛': 'ゴ',
+            'ｻ゛': 'ザ', 'ｼ゛': 'ジ', 'ｽ゛': 'ズ', 'ｾ゛': 'ゼ', 'ｿ゛': 'ゾ',
+            'ﾀ゛': 'ダ', 'ﾁ゛': 'ヂ', 'ﾂ゛': 'ヅ', 'ﾃ゛': 'デ', 'ﾄ゛': 'ド',
+            'ﾊ゛': 'バ', 'ﾋ゛': 'ビ', 'ﾌ゛': 'ブ', 'ﾍ゛': 'ベ', 'ﾎ゛': 'ボ',
+            'ｳ゛': 'ヴ'
+        }
+    
+        # Define mapping for half-width katakana + handakuten to full-width katakana
+        handakuten_map = {
+            'ﾊ゜': 'パ', 'ﾋ゜': 'ピ', 'ﾌ゜': 'プ', 'ﾍ゜': 'ペ', 'ﾎ゜': 'ポ'
+        }
+    
+        # Apply dakuten conversions
+        for hankaku, zenkaku in dakuten_map.items():
+            text = text.replace(hankaku, zenkaku)
+    
+        # Apply handakuten conversions
+        for hankaku, zenkaku in handakuten_map.items():
+            text = text.replace(hankaku, zenkaku)
+    
+        return text
 
     if ascii:
         if digit:
