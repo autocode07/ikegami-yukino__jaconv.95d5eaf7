@@ -137,45 +137,85 @@ def h2z(text, ignore='', kana=True, ascii=False, digit=False):
     >>> print(jaconv.h2z('1234', digit=True))
     １２３４
     """
-    def _conv_dakuten(text):
-        """Convert Hankaku Dakuten Kana to Zenkaku Dakuten Kana
-        """
-        text = text.replace("ｶﾞ", "ガ").replace("ｷﾞ", "ギ")
-        text = text.replace("ｸﾞ", "グ").replace("ｹﾞ", "ゲ")
-        text = text.replace("ｺﾞ", "ゴ").replace("ｻﾞ", "ザ")
-        text = text.replace("ｼﾞ", "ジ").replace("ｽﾞ", "ズ")
-        text = text.replace("ｾﾞ", "ゼ").replace("ｿﾞ", "ゾ")
-        text = text.replace("ﾀﾞ", "ダ").replace("ﾁﾞ", "ヂ")
-        text = text.replace("ﾂﾞ", "ヅ").replace("ﾃﾞ", "デ")
-        text = text.replace("ﾄﾞ", "ド").replace("ﾊﾞ", "バ")
-        text = text.replace("ﾋﾞ", "ビ").replace("ﾌﾞ", "ブ")
-        text = text.replace("ﾍﾞ", "ベ").replace("ﾎﾞ", "ボ")
-        text = text.replace("ﾊﾟ", "パ").replace("ﾋﾟ", "ピ")
-        text = text.replace("ﾌﾟ", "プ").replace("ﾍﾟ", "ペ")
-        return text.replace("ﾎﾟ", "ポ").replace("ｳﾞ", "ヴ")
-
-    if ascii:
-        if digit:
-            if kana:
-                h2z_map = H2Z_ALL
-            else:
-                h2z_map = H2Z_AD
-        elif kana:
-            h2z_map = H2Z_AK
+    # Half-width to full-width katakana mapping
+    kana_map = {
+        'ｱ': 'ア', 'ｲ': 'イ', 'ｳ': 'ウ', 'ｴ': 'エ', 'ｵ': 'オ',
+        'ｶ': 'カ', 'ｷ': 'キ', 'ｸ': 'ク', 'ｹ': 'ケ', 'ｺ': 'コ',
+        'ｻ': 'サ', 'ｼ': 'シ', 'ｽ': 'ス', 'ｾ': 'セ', 'ｿ': 'ソ',
+        'ﾀ': 'タ', 'ﾁ': 'チ', 'ﾂ': 'ツ', 'ﾃ': 'テ', 'ﾄ': 'ト',
+        'ﾅ': 'ナ', 'ﾆ': 'ニ', 'ﾇ': 'ヌ', 'ﾈ': 'ネ', 'ﾉ': 'ノ',
+        'ﾊ': 'ハ', 'ﾋ': 'ヒ', 'ﾌ': 'フ', 'ﾍ': 'ヘ', 'ﾎ': 'ホ',
+        'ﾏ': 'マ', 'ﾐ': 'ミ', 'ﾑ': 'ム', 'ﾒ': 'メ', 'ﾓ': 'モ',
+        'ﾔ': 'ヤ', 'ﾕ': 'ユ', 'ﾖ': 'ヨ',
+        'ﾗ': 'ラ', 'ﾘ': 'リ', 'ﾙ': 'ル', 'ﾚ': 'レ', 'ﾛ': 'ロ',
+        'ﾜ': 'ワ', 'ｦ': 'ヲ', 'ﾝ': 'ン',
+        'ｧ': 'ァ', 'ｨ': 'ィ', 'ｩ': 'ゥ', 'ｪ': 'ェ', 'ｫ': 'ォ',
+        'ｬ': 'ャ', 'ｭ': 'ュ', 'ｮ': 'ョ', 'ｯ': 'ッ',
+        'ｰ': 'ー', '｡': '。', '｢': '「', '｣': '」', '､': '、', '･': '・'
+    }
+    
+    # Half-width to full-width ASCII mapping
+    ascii_map = {}
+    for i in range(33, 127):  # ASCII printable characters
+        ascii_map[chr(i)] = chr(i - 33 + 0xFF01)
+    
+    # Half-width to full-width digit mapping
+    digit_map = {
+        '0': '０', '1': '１', '2': '２', '3': '３', '4': '４',
+        '5': '５', '6': '６', '7': '７', '8': '８', '9': '９'
+    }
+    
+    result = []
+    i = 0
+    
+    while i < len(text):
+        char = text[i]
+        next_char = text[i + 1] if i + 1 < len(text) else None
+        
+        # Skip characters in ignore list
+        if char in ignore:
+            result.append(char)
+            i += 1
+            continue
+        
+        # Handle voiced/semi-voiced marks for katakana
+        if kana and char in kana_map:
+            converted_char = kana_map[char]
+            
+            # Check for dakuten (゛) or handakuten (゜)
+            if next_char == 'ﾞ' and next_char not in ignore:  # dakuten
+                # Apply dakuten transformation
+                dakuten_map = {
+                    'カ': 'ガ', 'キ': 'ギ', 'ク': 'グ', 'ケ': 'ゲ', 'コ': 'ゴ',
+                    'サ': 'ザ', 'シ': 'ジ', 'ス': 'ズ', 'セ': 'ゼ', 'ソ': 'ゾ',
+                    'タ': 'ダ', 'チ': 'ヂ', 'ツ': 'ヅ', 'テ': 'デ', 'ト': 'ド',
+                    'ハ': 'バ', 'ヒ': 'ビ', 'フ': 'ブ', 'ヘ': 'ベ', 'ホ': 'ボ'
+                }
+                if converted_char in dakuten_map:
+                    result.append(dakuten_map[converted_char])
+                    i += 2  # Skip both current char and dakuten
+                    continue
+            elif next_char == 'ﾟ' and next_char not in ignore:  # handakuten
+                # Apply handakuten transformation
+                handakuten_map = {
+                    'ハ': 'パ', 'ヒ': 'ピ', 'フ': 'プ', 'ヘ': 'ペ', 'ホ': 'ポ'
+                }
+                if converted_char in handakuten_map:
+                    result.append(handakuten_map[converted_char])
+                    i += 2  # Skip both current char and handakuten
+                    continue
+            
+            result.append(converted_char)
+        elif ascii and char in ascii_map:
+            result.append(ascii_map[char])
+        elif digit and char in digit_map:
+            result.append(digit_map[char])
         else:
-            h2z_map = H2Z_A
-    elif digit:
-        if kana:
-            h2z_map = H2Z_DK
-        else:
-            h2z_map = H2Z_D
-    else:
-        h2z_map = H2Z_K
-    if kana:
-        text = _conv_dakuten(text)
-    if ignore:
-        h2z_map = _exclude_ignorechar(ignore, h2z_map.copy())
-    return _convert(text, h2z_map)
+            result.append(char)
+        
+        i += 1
+    
+    return ''.join(result)
 
 
 def z2h(text, ignore='', kana=True, ascii=False, digit=False):
