@@ -222,9 +222,9 @@ def z2h(text, ignore='', kana=True, ascii=False, digit=False):
             z2h_map = Z2H_A
     elif digit:
         if kana:
-            z2h_map = Z2H_DK
-        else:
             z2h_map = Z2H_D
+        else:
+            z2h_map = Z2H_DK
     else:
         z2h_map = Z2H_K
     if ignore:
