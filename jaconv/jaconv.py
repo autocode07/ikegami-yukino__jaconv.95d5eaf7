@@ -43,10 +43,18 @@ def hira2kata(text, ignore=''):
     >>> print(jaconv.hira2kata('まどまぎ', ignore='ど'))
     マどマギ
     """
-    if ignore:
-        h2k_map = _exclude_ignorechar(ignore, H2K_TABLE.copy())
-        return _convert(text, h2k_map)
-    return _convert(text, H2K_TABLE)
+    result = []
+    for char in text:
+        if char in ignore:
+            result.append(char)
+        elif '\u3041' <= char <= '\u3096':  # Hiragana range
+            # Convert to Katakana by adding 0x60
+            kata_char = chr(ord(char) + 0x60)
+            result.append(kata_char)
+        else:
+            result.append(char)
+    
+    return ''.join(result)
 
 
 def hira2hkata(text, ignore=''):
