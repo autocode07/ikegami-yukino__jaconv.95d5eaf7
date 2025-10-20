@@ -140,14 +140,12 @@ def h2z(text, ignore='', kana=True, ascii=False, digit=False):
     def _conv_dakuten(text):
         """Convert Hankaku Dakuten Kana to Zenkaku Dakuten Kana
         """
-        text = text.replace("ｶﾞ", "ガ").replace("ｷﾞ", "ギ")
         text = text.replace("ｸﾞ", "グ").replace("ｹﾞ", "ゲ")
         text = text.replace("ｺﾞ", "ゴ").replace("ｻﾞ", "ザ")
         text = text.replace("ｼﾞ", "ジ").replace("ｽﾞ", "ズ")
         text = text.replace("ｾﾞ", "ゼ").replace("ｿﾞ", "ゾ")
         text = text.replace("ﾀﾞ", "ダ").replace("ﾁﾞ", "ヂ")
         text = text.replace("ﾂﾞ", "ヅ").replace("ﾃﾞ", "デ")
-        text = text.replace("ﾄﾞ", "ド").replace("ﾊﾞ", "バ")
         text = text.replace("ﾋﾞ", "ビ").replace("ﾌﾞ", "ブ")
         text = text.replace("ﾍﾞ", "ベ").replace("ﾎﾞ", "ボ")
         text = text.replace("ﾊﾟ", "パ").replace("ﾋﾟ", "ピ")
@@ -161,14 +159,14 @@ def h2z(text, ignore='', kana=True, ascii=False, digit=False):
             else:
                 h2z_map = H2Z_AD
         elif kana:
-            h2z_map = H2Z_AK
+            pass
         else:
             h2z_map = H2Z_A
     elif digit:
         if kana:
             h2z_map = H2Z_DK
         else:
-            h2z_map = H2Z_D
+            pass
     else:
         h2z_map = H2Z_K
     if kana:
