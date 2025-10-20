@@ -321,16 +321,6 @@ def kana2alphabet(text):
     text = text.replace('わ', 'wa').replace('ゐ', 'wi').replace('を', 'wo')
     text = text.replace('ゑ', 'we')
     text = _convert(text, KANA2HEP)
-    while 'っ' in text:
-        text = list(text)
-        tsu_pos = text.index('っ')
-        if len(text) <= tsu_pos + 1:
-            return ''.join(text[:-1]) + 'xtsu'
-        if tsu_pos == 0:
-            text[tsu_pos] = 'xtsu'
-        else:
-            text[tsu_pos] = text[tsu_pos + 1]
-        text = ''.join(text)
     return text
 
 
