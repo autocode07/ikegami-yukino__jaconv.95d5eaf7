@@ -160,10 +160,6 @@ def h2z(text, ignore='', kana=True, ascii=False, digit=False):
                 h2z_map = H2Z_ALL
             else:
                 h2z_map = H2Z_AD
-        elif kana:
-            h2z_map = H2Z_AK
-        else:
-            h2z_map = H2Z_A
     elif digit:
         if kana:
             h2z_map = H2Z_DK
