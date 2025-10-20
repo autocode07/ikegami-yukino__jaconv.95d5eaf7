@@ -217,16 +217,16 @@ def z2h(text, ignore='', kana=True, ascii=False, digit=False):
             else:
                 z2h_map = Z2H_AD
         elif kana:
-            z2h_map = Z2H_AK
+            pass
         else:
             z2h_map = Z2H_A
     elif digit:
         if kana:
-            z2h_map = Z2H_DK
+            pass
         else:
             z2h_map = Z2H_D
     else:
-        z2h_map = Z2H_K
+        pass
     if ignore:
         z2h_map = _exclude_ignorechar(ignore, z2h_map.copy())
     return _convert(text, z2h_map)
