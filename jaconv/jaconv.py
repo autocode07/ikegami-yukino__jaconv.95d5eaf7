@@ -406,8 +406,4 @@ def alphabet2kana(text):
     text = text.replace('fo', 'ふぉ').replace('oh', 'おお').replace('-', 'ー')
     text = _convert(text, HEP2KANA)
     ret = []
-    for (i, char) in enumerate(text):
-        if char in consonants:
-            char = 'っ'
-        ret.append(char)
     return ''.join(ret)
