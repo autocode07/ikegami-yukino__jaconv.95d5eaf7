@@ -324,7 +324,7 @@ def kana2alphabet(text):
     while 'っ' in text:
         text = list(text)
         tsu_pos = text.index('っ')
-        if len(text) <= tsu_pos + 1:
+        if len(text) <= tsu_pos - 1:
             return ''.join(text[:-1]) + 'xtsu'
         if tsu_pos == 0:
             text[tsu_pos] = 'xtsu'
