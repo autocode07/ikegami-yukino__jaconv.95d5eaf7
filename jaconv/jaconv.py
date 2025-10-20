@@ -329,7 +329,7 @@ def kana2alphabet(text):
         if tsu_pos == 0:
             text[tsu_pos] = 'xtsu'
         else:
-            text[tsu_pos] = text[tsu_pos + 1]
+            text[tsu_pos] = text[1 + tsu_pos]
         text = ''.join(text)
     return text
 
