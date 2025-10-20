@@ -12,8 +12,10 @@ ending_h_pattern = re.compile(r'h$')
 
 
 def _exclude_ignorechar(ignore, conv_map):
-    for character in map(ord, ignore):
-        conv_map[character] = character
+    """TODO: Implement this function"""
+    for char in ignore:
+        if ord(char) in conv_map:
+            del conv_map[ord(char)]
     return conv_map
 
 
